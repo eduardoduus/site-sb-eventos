@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors — extracted from official SB Eventos identity */
+  --color-ink: #231F20;
+  --color-petroleo: #1F4A53;
+  --color-petroleo-deep: #163539;
+  --color-petroleo-light: #2C5D67;
+  --color-blush: #C89F99;
+  --color-blush-light: #E4D2CE;
+  --color-gold: #9A7848;
+  --color-gold-light: #BFA06E;
+  --color-paper: #FBF7F2;
+  --color-paper-warm: #F3E9E3;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Manrope", "Helvetica Neue", sans-serif;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-paper);
+}
+
+/* Reveal-on-scroll utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal.is-visible {
+  animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal-delay-1.is-visible { animation-delay: 0.12s; }
+.reveal-delay-2.is-visible { animation-delay: 0.24s; }
+.reveal-delay-3.is-visible { animation-delay: 0.36s; }
+
+/* Eyebrow label style */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Thin frame motif echoing the S)B monogram's diagonal cut */
+.frame-motif {
+  position: relative;
+}
+.frame-motif::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 18px;
+  right: -18px;
+  bottom: -18px;
+  border: 1px solid var(--color-gold);
+  opacity: 0.55;
+  z-index: -1;
+  pointer-events: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush-light);
+  border-radius: 0;
+}

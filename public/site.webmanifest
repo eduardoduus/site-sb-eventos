@@ -1,0 +1,21 @@
+{
+  "name": "SB Eventos",
+  "short_name": "SB Eventos",
+  "description": "Cerimonial e produção de casamentos e eventos sociais sob medida.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF7F2",
+  "theme_color": "#1F4A53",
+  "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
